@@ -12,7 +12,7 @@ service Catalogservice @(path: 'CatalogService',requires: 'authenticated-user') 
     entity PurchaseOrderSet @(
                               restrict :[
                                 {grant : ['READ'],to: 'Viewer'},
-                                {grant : ['WRITE', 'DELETE'], to: 'Editor'}
+                                {grant : ['READ', 'WRITE', 'boost'], to: 'Editor'}
                               ],
         odata.draft.enabled : true) as projection on transaction.purchaseorder {
         *,
